@@ -1,0 +1,314 @@
+/* ===================================================================
+   🧬 BIO-SYSTEM ACCESS TERMINAL - SHARED AUTH STYLES
+   =================================================================== */
+/* ── 基礎修復 ── */
+html,
+body {
+    cursor: auto !important;
+}
+
+a,
+button,
+.auth-submit,
+input {
+    cursor: pointer !important;
+}
+
+/* ── 佈局外殼 ── */
+.auth-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 20px 60px;
+}
+
+/* ── 核心面板 ── */
+.auth-panel {
+    width: 100%;
+    max-width: 480px;
+    /* 預設登入頁寬度 */
+    background: rgba(8, 8, 8, 0.92);
+    border: 1px solid rgba(255, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    padding: 48px 44px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+/* 註冊頁欄位較多，面板稍微拓寬 */
+.register-panel {
+    max-width: 520px;
+}
+
+/* 掃描光束 */
+.auth-panel::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 0, 0, .6), transparent);
+    animation: authScan 4s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* 掃描線底紋 */
+.auth-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+            transparent, transparent 2px,
+            rgba(255, 0, 0, .02) 2px, rgba(255, 0, 0, .02) 4px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes authScan {
+    0% {
+        top: -2px;
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    95% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+.auth-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.auth-title {
+    font-family: var(--font-sys);
+    /* 把字體稍稍縮小一點，並給予彈性。原本是 1.3rem-1.8rem，太大了 */
+    font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: var(--cold-text);
+    filter: var(--cold-glow);
+    text-transform: lowercase;
+    margin-bottom: 36px;
+    border-bottom: 1px solid rgba(255, 0, 0, .2);
+    padding-bottom: 20px;
+    white-space: nowrap;
+    max-width: 100%;
+    /* 確保文字塊本身不會超出父層 */
+}
+
+/* ── 狀態回饋（錯誤與成功） ── */
+.auth-errors,
+.auth-error-box {
+    margin-bottom: 24px;
+}
+
+.auth-error-item,
+.auth-error {
+    font-family: var(--font-sys);
+    font-size: 13px;
+    color: #ffffff;
+    letter-spacing: 1px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--red);
+    background: rgba(255, 0, 0, 0.12);
+    margin-bottom: 8px;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    line-height: 1.6;
+}
+
+.auth-success {
+    font-family: var(--font-sys);
+    font-size: 13px;
+    color: #ffffff;
+    letter-spacing: 1px;
+    padding: 14px 16px;
+    border-left: 3px solid #39ff14;
+    text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* ── 表單欄位與輸入框 ── */
+.auth-field {
+    margin-bottom: 22px;
+}
+
+.auth-label {
+    display: block;
+    font-family: var(--font-sys);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--cold-text);
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+.auth-label .req {
+    color: var(--red);
+    margin-left: 4px;
+}
+
+.auth-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 0, 0, 0.25);
+    color: var(--cold-text);
+    font-family: var(--font-sys);
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 12px 16px;
+    outline: none;
+    transition: all .25s ease-in-out;
+}
+
+.auth-input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 12px rgba(255, 0, 0, .25);
+    background: rgba(255, 0, 0, 0.02);
+}
+
+.auth-input::placeholder {
+    opacity: 0.3;
+    color: var(--cold-text);
+}
+
+/* ── 按鈕 ── */
+.auth-submit {
+    width: 100%;
+    margin-top: 10px;
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--red);
+    font-family: var(--font-sys);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 14px;
+    transition: all .25s;
+    text-shadow: 0 0 6px var(--red);
+}
+
+.auth-submit:hover {
+    background: rgba(255, 0, 0, 0.15);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+/* ── 底部連結 ── */
+.auth-links {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.auth-links a {
+    color: var(--cold-text);
+    opacity: 0.45;
+    text-decoration: none;
+    transition: all .2s;
+}
+
+.auth-links a:hover {
+    opacity: 1;
+    color: var(--red);
+}
+
+.auth-id-bar {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--red);
+    opacity: 0.2;
+    text-align: right;
+    margin-top: 28px;
+}
+
+/* ── 註冊頁專屬：兩欄並排與驗證碼 ── */
+.auth-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.auth-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 0, 0, .15);
+    margin: 26px 0;
+}
+
+.captcha-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.captcha-img {
+    border: 1px solid rgba(255, 0, 0, 0.25);
+    display: block;
+    flex-shrink: 0;
+    filter: brightness(0.9) contrast(1.1);
+}
+
+.captcha-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.captcha-field {
+    flex: 1;
+}
+
+.captcha-refresh {
+    font-family: var(--font-sys);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--cold-text);
+    opacity: 0.5;
+    background: none;
+    border: none;
+    transition: all .2s;
+    margin-top: 6px;
+    padding: 0;
+    text-align: left;
+}
+
+.captcha-refresh:hover {
+    color: var(--red);
+    opacity: 1;
+}
+
+.captcha-hint {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--cold-text);
+    opacity: 0.4;
+    margin-top: 6px;
+}
+
+/* ── 響應式斷點 ── */
+@media (max-width: 480px) {
+    .auth-row {
+        grid-template-columns: 1fr;
+    }
+
+    .captcha-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
