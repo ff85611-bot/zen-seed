@@ -1,8 +1,8 @@
 <?php
 // PDO SQL連線指令
-$dsn = "mysql:host=localhost;dbname=expstore;charset=utf8";
-$user = "sales";
-$password = "123456";
+$dsn = "mysql:host=btbayvkbpiatuu5lbd8d-mysql.services.clever-cloud.com;dbname=btbayvkbpiatuu5lbd8d;charset=utf8";
+$user = "utelnnseo55xwaey";
+$password = "NFjje4YCEzVCrcyDkmrh";
 
 try {
     // 建立 PDO 連線物件，並在第四個參數中注入核心設定
